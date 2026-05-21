@@ -1,0 +1,30 @@
+\begin{center}
+    4. ТЕКСТ ПРОГРАММЫ
+\end{center}
+
+\begin{table}[ht]
+    \caption{Текст программы 1}
+    \label{table:program1}
+        \begin{tabular}{|c|c|c|c|c|}
+\hline
+Оператор & Адрес & Мнемокод          & \begin{tabular}[c]{@{}c@{}}Шестнадцатеричный\\ код\end{tabular} & Комментарий                                                                           \\ \hline
+1        & 58    & MOVL \#1C, R1     & D0 1C 51                                                        & \begin{tabular}[c]{@{}c@{}}Начальный адрес\\ массива\end{tabular}                     \\ \hline
+2        & 5B    & MOVL \#2E, R2     & D0 2E 52                                                        & \begin{tabular}[c]{@{}c@{}}Адрес последнего \\ элемента\end{tabular}                  \\ \hline
+3        & 5E    & CLRW R3           & B4 53                                                           & Очистка максимума                                                                     \\ \hline
+4        & 60    & CLRW R4           & B4 R4                                                           & \begin{tabular}[c]{@{}c@{}}Очистка индекса\\ результата\end{tabular}                  \\ \hline
+5        & 62    & MOVW (R2), R0     & B0 62 50                                                        & \begin{tabular}[c]{@{}c@{}}Загрузка числа\\ из памяти\end{tabular}                    \\ \hline
+6        & 65    & TSTW R0           & B5 50                                                           & Проверка знака числа                                                                  \\ \hline
+7        & 67    & BGEQ SKIP         & 18 03                                                           & \begin{tabular}[c]{@{}c@{}}Если положительное, \\ переход к операнду 9\end{tabular}   \\ \hline
+8        & 69    & MNEGW R0, R0      & AE 50 50                                                        & Получение модуля                                                                      \\ \hline
+9        & 6C    & CMPW R0, R3       & B1 50 53                                                        & \begin{tabular}[c]{@{}c@{}}Сравнение текущего \\ модуля\\ с максимальным\end{tabular} \\ \hline
+10       & 6F    & BLEQ NEXT         & 15 0E                                                           & \begin{tabular}[c]{@{}c@{}}Если не больше, \\ переход к операнду 15\end{tabular}      \\ \hline
+11       & 71    & MOVW R0, R3       & B0 50 53                                                        & Обновление рекорда                                                                    \\ \hline
+12       & 74    & MOVL R2, R4       & D0 52 54                                                        & \begin{tabular}[c]{@{}c@{}}Сохранение адреса\\ рекорда\end{tabular}                   \\ \hline
+13       & 77    & SUBL2 \#1C, R4    & C2 1C 54                                                        & \begin{tabular}[c]{@{}c@{}}Нахождение\\ дистанции\\ от начала массива\end{tabular}    \\ \hline
+14       & 7A    & ASHL \#-1, R4, R4 & 78 8F FF 54 54                                                  & Перевод в индекс                                                                      \\ \hline
+15       & 7F    & SUBL2 \#2, R2     & C2 02 52                                                        & Шаг назад по массиву                                                                  \\ \hline
+16       & 82    & CMPL R2, R1       & D1 52 51                                                        & \begin{tabular}[c]{@{}c@{}}Сравнение адреса\\ с началом\end{tabular}                  \\ \hline
+17       & 85    & BGEQ LOOP         & 18 DB                                                           & \begin{tabular}[c]{@{}c@{}}Если не закончили,\\ переход \\ к операнду 5\end{tabular}  \\ \hline
+18       & 82    & HALT              & 00                                                              & Остановкапрограммы                                                                    \\ \hline
+\end{tabular}
+\end{table}

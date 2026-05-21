@@ -1,0 +1,46 @@
+digraph G {
+    rankdir=TB;
+    node [fontname="Times New Roman", shape=rect, style=filled, fillcolor="#f9f9f9"];
+    edge [fontname="Times New Romanl"];
+
+    START [shape=oval, label="Начало", fillcolor="#e1f5fe"];
+    INIT [label="Инициализация:\nR1 адрес начала массива\nR2 адрес конца массива\nR3 = 0 (max)\nR4 = 0 (index)"];
+    
+    LOOP_COND [shape=diamond, label="R2 >= R1?", fillcolor="#fff9c4"];
+    
+    LOAD_DATA [label="Загрузка:\nR0 = (R2)"];
+    
+    CHECK_SIGN [shape=diamond, label="R0 < 0?", fillcolor="#fff9c4"];
+    ABS_CONV [label="R0 = -R0", fillcolor="#ffe0b2"];
+    
+    COMPARE_MAX [shape=diamond, label="R0 > R3?", fillcolor="#fff9c4"];
+    UPDATE_MAX [label="R3 = R0 (значение)\nR4 = R2 (адрес)", fillcolor="#c8e6c9"];
+    
+    CALC_INDEX [label="Вычисление индекса в R4:\nR4 = (R4 - адрес начала) / 2", fillcolor="#d1c4e9"];
+    
+    NEXT_ELEM [label="R2 = R2 - 2"];
+    
+    END [shape=oval, label="Конец\n(R3=max, R4=index)", fillcolor="#e1f5fe"];
+
+    // Связи
+    START -> INIT;
+    INIT -> LOOP_COND;
+    
+    LOOP_COND -> LOAD_DATA [label="Да"];
+    LOOP_COND -> END [label="Нет"];
+    
+    LOAD_DATA -> CHECK_SIGN;
+    
+    CHECK_SIGN -> ABS_CONV [label="  Да"];
+    CHECK_SIGN -> COMPARE_MAX [label="Нет"];
+    
+    ABS_CONV -> COMPARE_MAX;
+    
+    COMPARE_MAX -> UPDATE_MAX [label="  Да"];
+    COMPARE_MAX -> NEXT_ELEM [label=" Нет"];
+    
+    UPDATE_MAX -> CALC_INDEX;
+    CALC_INDEX -> NEXT_ELEM;
+    
+    NEXT_ELEM -> LOOP_COND;
+}
